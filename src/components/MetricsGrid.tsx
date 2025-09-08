@@ -2,15 +2,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { 
-  Activity, 
-  Coins, 
-  Zap, 
-  TrendingUp, 
-  Server, 
-  Leaf,
-  Satellite,
-  Clock
-} from "lucide-react";
+  RewardsIcon,
+  UptimeIcon,
+  ValidatorIcon,
+  EcoIcon,
+  SatelliteIcon,
+  EnergyIcon
+} from "@/components/icons/CustomIcons";
 
 interface ValidatorMetrics {
   stakingAmount: string;
@@ -33,34 +31,34 @@ export const MetricsGrid = ({ metrics, isWalletConnected }: MetricsGridProps) =>
     {
       title: "Total Staked",
       value: metrics.stakingAmount,
-      icon: Coins,
+      icon: RewardsIcon,
       gradient: "from-primary to-primary/70",
       change: "+5.2%"
     },
     {
       title: "Total Rewards",
       value: metrics.totalRewards,
-      icon: TrendingUp,
+      icon: RewardsIcon,
       gradient: "from-energy-green to-energy-green/70",
       change: "+12.1%"
     },
     {
       title: "Validator Uptime",
       value: `${metrics.uptime}%`,
-      icon: Activity,
+      icon: UptimeIcon,
       gradient: "from-energy-blue to-energy-blue/70",
       progress: metrics.uptime
     },
     {
       title: "Active Delegators",
       value: metrics.delegators.toLocaleString(),
-      icon: Server,
+      icon: ValidatorIcon,
       gradient: "from-secondary to-secondary/70"
     },
     {
       title: "Energy Efficiency",
       value: `${metrics.energyEfficiency}%`,
-      icon: Leaf,
+      icon: EcoIcon,
       gradient: "from-energy-green to-accent",
       progress: metrics.energyEfficiency,
       badge: "Renewable"
@@ -68,21 +66,21 @@ export const MetricsGrid = ({ metrics, isWalletConnected }: MetricsGridProps) =>
     {
       title: "Carbon Offset",
       value: metrics.carbonOffset,
-      icon: Zap,
+      icon: EnergyIcon,
       gradient: "from-accent to-energy-green",
       badge: "Net Zero"
     },
     {
       title: "Starlink Latency",
       value: `${metrics.starlinkLatency}ms`,
-      icon: Satellite,
+      icon: SatelliteIcon,
       gradient: "from-starlink to-primary",
       status: metrics.starlinkLatency < 50 ? "Excellent" : "Good"
     },
     {
       title: "Network Participation",
       value: `${metrics.networkParticipation}%`,
-      icon: Clock,
+      icon: ValidatorIcon,
       gradient: "from-primary to-starlink",
       progress: metrics.networkParticipation
     }

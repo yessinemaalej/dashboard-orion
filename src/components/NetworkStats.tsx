@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Globe, Users, Zap, Satellite, TrendingUp } from "lucide-react";
+import { BlockchainIcon, ValidatorIcon, EnergyIcon, SatelliteIcon, UptimeIcon } from "@/components/icons/CustomIcons";
 
 interface NetworkStatsProps {
   totalValidators: number;
@@ -23,10 +23,10 @@ export const NetworkStats = ({
     {
       title: "Network Overview",
       items: [
-        { label: "Total Validators", value: totalValidators.toLocaleString(), icon: Users },
-        { label: "Active Validators", value: activeValidators.toLocaleString(), icon: Globe },
-        { label: "Total Staked", value: totalStaked, icon: TrendingUp },
-        { label: "Network Uptime", value: `${networkUptime}%`, icon: Zap }
+        { label: "Total Validators", value: totalValidators.toLocaleString(), icon: ValidatorIcon },
+        { label: "Active Validators", value: activeValidators.toLocaleString(), icon: BlockchainIcon },
+        { label: "Total Staked", value: totalStaked, icon: UptimeIcon },
+        { label: "Network Uptime", value: `${networkUptime}%`, icon: EnergyIcon }
       ]
     },
     {
@@ -35,13 +35,13 @@ export const NetworkStats = ({
         { 
           label: "Renewable Energy", 
           value: `${renewablePercentage}%`, 
-          icon: Zap,
+          icon: EnergyIcon,
           badge: "Carbon Neutral"
         },
         { 
           label: "Starlink Nodes", 
           value: starlinkNodes.toLocaleString(), 
-          icon: Satellite,
+          icon: SatelliteIcon,
           badge: "Low Latency"
         }
       ]
@@ -51,7 +51,7 @@ export const NetworkStats = ({
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold">Network Statistics</h2>
+        <h2 className="text-2xl font-bold font-space">Network Statistics</h2>
         <Badge className="bg-energy-green/10 text-energy-green border-energy-green/20">
           Live Data
         </Badge>

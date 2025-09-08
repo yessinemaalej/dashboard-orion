@@ -60,7 +60,7 @@ const Index = () => {
           <main className="container mx-auto px-6 py-8 space-y-8">
             <section>
               <div className="flex items-center justify-between mb-6">
-                <h2 className="text-2xl font-bold">Your Validator Metrics</h2>
+                <h2 className="text-2xl font-bold font-space">Your Validator Metrics</h2>
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <div className="w-2 h-2 bg-energy-green rounded-full animate-pulse" />
                   Real-time data
@@ -89,7 +89,7 @@ const Index = () => {
         // No wallet connected - show all validators table
         <main className="container mx-auto px-6 py-8 space-y-8">
           <section className="text-center py-12">
-            <h1 className="text-4xl font-bold mb-4 bg-gradient-to-r from-primary to-energy-blue bg-clip-text text-transparent">
+            <h1 className="text-4xl font-bold font-space mb-4 bg-gradient-to-r from-primary to-energy-blue bg-clip-text text-transparent">
               Odyssey Network Dashboard
             </h1>
             <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">

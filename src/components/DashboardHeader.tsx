@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Wallet, Satellite, Zap } from "lucide-react";
+import { WalletIcon, SatelliteIcon, EnergyIcon } from "@/components/icons/CustomIcons";
 
 interface DashboardHeaderProps {
   isWalletConnected: boolean;
@@ -22,9 +22,9 @@ export const DashboardHeader = ({
           <div className="text-center lg:text-left">
             <div className="flex items-center justify-center lg:justify-start gap-3 mb-4">
               <div className="p-2 rounded-full bg-gradient-primary">
-                <Zap className="h-8 w-8 text-white" />
+                <EnergyIcon className="h-8 w-8 text-white" />
               </div>
-              <h1 className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-primary to-energy-blue bg-clip-text text-transparent">
+              <h1 className="text-4xl lg:text-5xl font-bold font-space bg-gradient-to-r from-primary to-energy-blue bg-clip-text text-transparent">
                 My Validator
               </h1>
             </div>
@@ -40,7 +40,7 @@ export const DashboardHeader = ({
                 100% Renewable Energy
               </div>
               <div className="flex items-center gap-2">
-                <Satellite className="h-4 w-4 text-starlink" />
+                <SatelliteIcon className="h-4 w-4 text-starlink" />
                 Starlink Connected
               </div>
             </div>
@@ -48,11 +48,11 @@ export const DashboardHeader = ({
           
           <Card className="p-6 shadow-card bg-gradient-card">
             <div className="text-center">
-              <h3 className="font-semibold mb-4">Connect Your Wallet</h3>
+              <h3 className="font-semibold mb-4 font-space">Connect Your Wallet</h3>
               {isWalletConnected ? (
                 <div className="space-y-2">
                   <div className="p-3 bg-secondary rounded-lg">
-                    <p className="text-sm font-medium">Connected</p>
+                    <p className="text-sm font-medium font-space">Connected</p>
                     <p className="text-xs text-muted-foreground font-mono">
                       {walletAddress?.slice(0, 6)}...{walletAddress?.slice(-4)}
                     </p>
@@ -65,9 +65,9 @@ export const DashboardHeader = ({
               ) : (
                 <Button 
                   onClick={onConnectWallet}
-                  className="w-full bg-gradient-primary hover:shadow-glow transition-all duration-300"
+                  className="w-full bg-gradient-primary hover:shadow-glow transition-all duration-300 font-space"
                 >
-                  <Wallet className="mr-2 h-4 w-4" />
+                  <WalletIcon className="mr-2 h-4 w-4" />
                   Connect Wallet
                 </Button>
               )}

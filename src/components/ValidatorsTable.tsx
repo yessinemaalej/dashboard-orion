@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Progress } from "@/components/ui/progress";
-import { Satellite, Zap, Activity, TrendingUp } from "lucide-react";
+import { SatelliteIcon, SolarIcon, WindIcon, EcoIcon, UptimeIcon } from "@/components/icons/CustomIcons";
 
 interface Validator {
   id: string;
@@ -89,10 +89,10 @@ const mockValidators: Validator[] = [
 export const ValidatorsTable = () => {
   const getEnergyIcon = (source: string) => {
     switch (source) {
-      case 'Solar': return <Zap className="h-4 w-4 text-yellow-500" />;
-      case 'Wind': return <Activity className="h-4 w-4 text-blue-500" />;
-      case 'Hydro': return <TrendingUp className="h-4 w-4 text-blue-600" />;
-      default: return <Zap className="h-4 w-4 text-energy-green" />;
+      case 'Solar': return <SolarIcon className="h-4 w-4 text-yellow-500" />;
+      case 'Wind': return <WindIcon className="h-4 w-4 text-blue-500" />;
+      case 'Hydro': return <UptimeIcon className="h-4 w-4 text-blue-600" />;
+      default: return <EcoIcon className="h-4 w-4 text-energy-green" />;
     }
   };
 
@@ -109,12 +109,12 @@ export const ValidatorsTable = () => {
     <Card className="shadow-card bg-gradient-card">
       <CardHeader>
         <div className="flex items-center justify-between">
-          <div>
-            <CardTitle className="text-xl">Network Orions (Remote Validators)</CardTitle>
-            <p className="text-sm text-muted-foreground mt-1">
-              All validators running on renewable energy with Starlink connectivity
-            </p>
-          </div>
+            <div>
+              <CardTitle className="text-xl font-space">Network Orions (Remote Validators)</CardTitle>
+              <p className="text-sm text-muted-foreground mt-1">
+                All validators running on renewable energy with Starlink connectivity
+              </p>
+            </div>
           <Badge className="bg-energy-green/10 text-energy-green border-energy-green/20">
             {mockValidators.filter(v => v.status === 'Active').length} Active
           </Badge>
@@ -172,7 +172,7 @@ export const ValidatorsTable = () => {
                   
                   <TableCell>
                     <div className="flex items-center gap-1">
-                      <TrendingUp className="h-3 w-3 text-energy-green" />
+                      <UptimeIcon className="h-3 w-3 text-energy-green" />
                       <span className="text-sm font-medium text-energy-green">
                         {validator.apy}%
                       </span>
@@ -188,7 +188,7 @@ export const ValidatorsTable = () => {
                   
                   <TableCell>
                     <div className="flex items-center gap-2">
-                      <Satellite className="h-3 w-3 text-starlink" />
+                      <SatelliteIcon className="h-3 w-3 text-starlink" />
                       <span className="text-sm">{validator.starlinkLatency}ms</span>
                     </div>
                   </TableCell>

@@ -78,6 +78,10 @@ export default {
         'smooth': 'var(--transition-smooth)',
         'bounce': 'var(--transition-bounce)',
       },
+      fontFamily: {
+        'space': ['Space Grotesk', 'sans-serif'],
+        'mono': ['JetBrains Mono', 'monospace'],
+      },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",

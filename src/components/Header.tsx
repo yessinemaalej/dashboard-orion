@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Wallet, Satellite, Zap, Menu } from "lucide-react";
+import { WalletIcon, SatelliteIcon, EnergyIcon } from "@/components/icons/CustomIcons";
 
 interface HeaderProps {
   isWalletConnected: boolean;
@@ -19,13 +19,13 @@ export const Header = ({
           {/* Logo and Brand */}
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-lg bg-gradient-primary">
-              <Zap className="h-6 w-6 text-white" />
+              <EnergyIcon className="h-6 w-6 text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-bold bg-gradient-to-r from-primary to-energy-blue bg-clip-text text-transparent">
+              <h1 className="text-xl font-bold font-space bg-gradient-to-r from-primary to-energy-blue bg-clip-text text-transparent">
                 Odyssey Validators
               </h1>
-              <p className="text-xs text-muted-foreground">Renewable Energy Network</p>
+              <p className="text-xs text-muted-foreground font-mono">Renewable Energy Network</p>
             </div>
           </div>
 
@@ -36,7 +36,7 @@ export const Header = ({
               <span className="text-muted-foreground">Network Active</span>
             </div>
             <div className="flex items-center gap-2">
-              <Satellite className="h-4 w-4 text-starlink" />
+              <SatelliteIcon className="h-4 w-4 text-starlink" />
               <span className="text-muted-foreground">Starlink Connected</span>
             </div>
           </div>
@@ -46,17 +46,17 @@ export const Header = ({
             {isWalletConnected ? (
               <div className="flex items-center gap-3 px-4 py-2 bg-secondary rounded-lg">
                 <div className="w-2 h-2 bg-energy-green rounded-full" />
-                <span className="text-sm font-medium">
+                <span className="text-sm font-medium font-mono">
                   {walletAddress?.slice(0, 6)}...{walletAddress?.slice(-4)}
                 </span>
               </div>
             ) : (
               <Button 
                 onClick={onConnectWallet}
-                className="bg-gradient-primary hover:shadow-glow transition-all duration-300"
+                className="bg-gradient-primary hover:shadow-glow transition-all duration-300 font-space"
                 size="sm"
               >
-                <Wallet className="mr-2 h-4 w-4" />
+                <WalletIcon className="mr-2 h-4 w-4" />
                 Connect Wallet
               </Button>
             )}
