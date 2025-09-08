@@ -16,20 +16,20 @@
     --popover: 0 0% 100%;
     --popover-foreground: 240 15% 15%;
 
-    /* Primary: Deep space blue */
-    --primary: 240 60% 35%;
+    /* Primary: Rich purple */
+    --primary: 260 70% 45%;
     --primary-foreground: 0 0% 100%;
 
-    /* Secondary: Light purple */
-    --secondary: 270 30% 85%;
-    --secondary-foreground: 240 15% 25%;
+    /* Secondary: Soft lavender */
+    --secondary: 280 40% 92%;
+    --secondary-foreground: 260 20% 25%;
 
-    --muted: 240 10% 95%;
-    --muted-foreground: 240 8% 55%;
+    --muted: 270 15% 96%;
+    --muted-foreground: 260 12% 50%;
 
     /* Accent: Renewable green */
-    --accent: 150 50% 75%;
-    --accent-foreground: 150 30% 25%;
+    --accent: 150 60% 65%;
+    --accent-foreground: 150 40% 20%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
@@ -41,14 +41,14 @@
     --radius: 0.75rem;
 
     /* Custom Design Tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(270 40% 75%), hsl(240 50% 70%));
-    --gradient-hero: linear-gradient(135deg, hsl(270 30% 85%), hsl(240 40% 85%));
-    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(240 5% 98%));
+    --gradient-primary: linear-gradient(135deg, hsl(260 70% 55%), hsl(240 60% 50%));
+    --gradient-hero: linear-gradient(135deg, hsl(280 40% 92%), hsl(250 50% 90%));
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(270 10% 98%));
     
     /* Energy theme colors */
-    --energy-green: 150 60% 50%;
-    --energy-blue: 200 80% 60%;
-    --starlink: 240 100% 70%;
+    --energy-green: 150 65% 45%;
+    --energy-blue: 210 70% 55%;
+    --starlink: 250 80% 65%;
     
     /* Shadows */
     --shadow-card: 0 4px 20px hsl(240 30% 80% / 0.15);

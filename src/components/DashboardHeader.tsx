@@ -25,7 +25,7 @@ export const DashboardHeader = ({
                 <Zap className="h-8 w-8 text-white" />
               </div>
               <h1 className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-primary to-energy-blue bg-clip-text text-transparent">
-                Odyssey Validators
+                My Validator
               </h1>
             </div>
             

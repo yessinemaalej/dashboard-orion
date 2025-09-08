@@ -1,0 +1,209 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Progress } from "@/components/ui/progress";
+import { Satellite, Zap, Activity, TrendingUp } from "lucide-react";
+
+interface Validator {
+  id: string;
+  name: string;
+  address: string;
+  stakedAmount: string;
+  uptime: number;
+  delegators: number;
+  commission: number;
+  energySource: 'Solar' | 'Wind' | 'Hydro' | 'Mixed';
+  starlinkLatency: number;
+  status: 'Active' | 'Inactive' | 'Jailed';
+  apy: number;
+}
+
+const mockValidators: Validator[] = [
+  {
+    id: "1",
+    name: "Orion Alpha",
+    address: "dione1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0",
+    stakedAmount: "2,450,000",
+    uptime: 99.8,
+    delegators: 1247,
+    commission: 5.0,
+    energySource: 'Solar',
+    starlinkLatency: 28,
+    status: 'Active',
+    apy: 12.5
+  },
+  {
+    id: "2", 
+    name: "Orion Beta",
+    address: "dione2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0t1",
+    stakedAmount: "1,890,000",
+    uptime: 99.5,
+    delegators: 892,
+    commission: 4.5,
+    energySource: 'Wind',
+    starlinkLatency: 32,
+    status: 'Active',
+    apy: 13.2
+  },
+  {
+    id: "3",
+    name: "Orion Gamma", 
+    address: "dione3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0t1u2",
+    stakedAmount: "3,200,000",
+    uptime: 99.9,
+    delegators: 1856,
+    commission: 3.0,
+    energySource: 'Hydro',
+    starlinkLatency: 24,
+    status: 'Active',
+    apy: 14.1
+  },
+  {
+    id: "4",
+    name: "Orion Delta",
+    address: "dione4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0t1u2v3",
+    stakedAmount: "1,650,000",
+    uptime: 98.7,
+    delegators: 634,
+    commission: 6.0,
+    energySource: 'Mixed',
+    starlinkLatency: 35,
+    status: 'Active',
+    apy: 11.8
+  },
+  {
+    id: "5",
+    name: "Orion Epsilon",
+    address: "dione5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0t1u2v3w4",
+    stakedAmount: "980,000",
+    uptime: 97.2,
+    delegators: 312,
+    commission: 7.5,
+    energySource: 'Solar',
+    starlinkLatency: 41,
+    status: 'Inactive',
+    apy: 10.5
+  }
+];
+
+export const ValidatorsTable = () => {
+  const getEnergyIcon = (source: string) => {
+    switch (source) {
+      case 'Solar': return <Zap className="h-4 w-4 text-yellow-500" />;
+      case 'Wind': return <Activity className="h-4 w-4 text-blue-500" />;
+      case 'Hydro': return <TrendingUp className="h-4 w-4 text-blue-600" />;
+      default: return <Zap className="h-4 w-4 text-energy-green" />;
+    }
+  };
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'Active': return 'bg-energy-green/10 text-energy-green border-energy-green/20';
+      case 'Inactive': return 'bg-yellow-100 text-yellow-800 border-yellow-200';
+      case 'Jailed': return 'bg-destructive/10 text-destructive border-destructive/20';
+      default: return 'bg-muted text-muted-foreground';
+    }
+  };
+
+  return (
+    <Card className="shadow-card bg-gradient-card">
+      <CardHeader>
+        <div className="flex items-center justify-between">
+          <div>
+            <CardTitle className="text-xl">Network Orions (Remote Validators)</CardTitle>
+            <p className="text-sm text-muted-foreground mt-1">
+              All validators running on renewable energy with Starlink connectivity
+            </p>
+          </div>
+          <Badge className="bg-energy-green/10 text-energy-green border-energy-green/20">
+            {mockValidators.filter(v => v.status === 'Active').length} Active
+          </Badge>
+        </div>
+      </CardHeader>
+      
+      <CardContent className="p-0">
+        <div className="overflow-x-auto">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Validator</TableHead>
+                <TableHead>Staked DIONE</TableHead>
+                <TableHead>Uptime</TableHead>
+                <TableHead>Delegators</TableHead>
+                <TableHead>Commission</TableHead>
+                <TableHead>APY</TableHead>
+                <TableHead>Energy Source</TableHead>
+                <TableHead>Latency</TableHead>
+                <TableHead>Status</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {mockValidators.map((validator) => (
+                <TableRow key={validator.id} className="hover:bg-secondary/30 transition-colors">
+                  <TableCell>
+                    <div>
+                      <div className="font-medium">{validator.name}</div>
+                      <div className="text-xs text-muted-foreground font-mono">
+                        {validator.address.slice(0, 12)}...{validator.address.slice(-8)}
+                      </div>
+                    </div>
+                  </TableCell>
+                  
+                  <TableCell>
+                    <div className="font-medium">{validator.stakedAmount}</div>
+                  </TableCell>
+                  
+                  <TableCell>
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm font-medium">{validator.uptime}%</span>
+                      </div>
+                      <Progress value={validator.uptime} className="h-1 w-16" />
+                    </div>
+                  </TableCell>
+                  
+                  <TableCell>
+                    <span className="text-sm">{validator.delegators.toLocaleString()}</span>
+                  </TableCell>
+                  
+                  <TableCell>
+                    <span className="text-sm">{validator.commission}%</span>
+                  </TableCell>
+                  
+                  <TableCell>
+                    <div className="flex items-center gap-1">
+                      <TrendingUp className="h-3 w-3 text-energy-green" />
+                      <span className="text-sm font-medium text-energy-green">
+                        {validator.apy}%
+                      </span>
+                    </div>
+                  </TableCell>
+                  
+                  <TableCell>
+                    <div className="flex items-center gap-2">
+                      {getEnergyIcon(validator.energySource)}
+                      <span className="text-sm">{validator.energySource}</span>
+                    </div>
+                  </TableCell>
+                  
+                  <TableCell>
+                    <div className="flex items-center gap-2">
+                      <Satellite className="h-3 w-3 text-starlink" />
+                      <span className="text-sm">{validator.starlinkLatency}ms</span>
+                    </div>
+                  </TableCell>
+                  
+                  <TableCell>
+                    <Badge className={getStatusColor(validator.status)}>
+                      {validator.status}
+                    </Badge>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      </CardContent>
+    </Card>
+  );
+};
