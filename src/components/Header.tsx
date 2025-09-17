@@ -23,9 +23,9 @@ export const Header = ({
             </div>
             <div>
               <h1 className="text-xl font-bold font-space bg-gradient-to-r from-primary to-energy-blue bg-clip-text text-transparent">
-                Odyssey Validators
+                Orion Validators
               </h1>
-              <p className="text-xs text-muted-foreground font-mono">Renewable Energy Network</p>
+              <p className="text-xs text-muted-foreground font-mono">Odyssey chain - Renewable Energy Network</p>
             </div>
           </div>
 

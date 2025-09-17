@@ -4,6 +4,8 @@ import { DashboardHeader } from "@/components/DashboardHeader";
 import { MetricsGrid } from "@/components/MetricsGrid";
 import { NetworkStats } from "@/components/NetworkStats";
 import { ValidatorsTable } from "@/components/ValidatorsTable";
+import { Footer } from "@/components/Footer";
+import InteractiveMap from "@/components/InteractiveMap";
 import { useToast } from "@/hooks/use-toast";
 
 const Index = () => {
@@ -41,78 +43,92 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header 
-        isWalletConnected={isWalletConnected}
-        onConnectWallet={handleConnectWallet}
-        walletAddress={walletAddress}
-      />
+    <div className="min-h-screen bg-background text-foreground relative">
+      <InteractiveMap />
       
-      {isWalletConnected ? (
-        // Connected wallet view - show user's validator performance
-        <>
-          <DashboardHeader 
-            isWalletConnected={isWalletConnected}
-            onConnectWallet={handleConnectWallet}
-            walletAddress={walletAddress}
-          />
-          
-          <main className="container mx-auto px-6 py-8 space-y-8">
-            <section>
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="text-2xl font-bold font-space">Your Validator Metrics</h2>
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <div className="w-2 h-2 bg-energy-green rounded-full animate-pulse" />
-                  Real-time data
+      <div className="relative z-10">
+        <Header 
+          isWalletConnected={isWalletConnected}
+          onConnectWallet={handleConnectWallet}
+          walletAddress={walletAddress}
+        />
+        
+        {isWalletConnected ? (
+          // Connected wallet view - show user's validator performance
+          <>
+            <DashboardHeader 
+              isWalletConnected={isWalletConnected}
+              onConnectWallet={handleConnectWallet}
+              walletAddress={walletAddress}
+            />
+            
+            <main className="container mx-auto px-6 py-8 space-y-8">
+              <section>
+                <div className="flex items-center justify-between mb-6">
+                  <h2 className="text-2xl font-bold font-space">Your Validator Metrics</h2>
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <div className="w-2 h-2 bg-energy-green rounded-full animate-pulse" />
+                    Real-time data
+                  </div>
                 </div>
-              </div>
+                
+                <MetricsGrid 
+                  metrics={mockMetrics}
+                  isWalletConnected={isWalletConnected}
+                />
+              </section>
               
-              <MetricsGrid 
-                metrics={mockMetrics}
-                isWalletConnected={isWalletConnected}
-              />
+              <section>
+                <NetworkStats 
+                  totalValidators={5847}
+                  activeValidators={5832}
+                  totalStaked="145.2M DIONE"
+                  networkUptime={99.97}
+                  renewablePercentage={100}
+                  starlinkNodes={2341}
+                  orionStaked={22}
+                  totalValidatorStake={79}
+                />
+              </section>
+              
+              <section>
+                <ValidatorsTable />
+              </section>
+            </main>
+          </>
+        ) : (
+          // No wallet connected - show all validators table
+          <main className="container mx-auto px-6 py-8 space-y-8">
+            <section className="text-center py-12">
+              <h1 className="text-4xl font-bold font-space mb-4 bg-gradient-to-r from-primary to-energy-blue bg-clip-text text-transparent">
+                Odyssey Network Dashboard
+              </h1>
+              <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
+                Monitor all Orion validators on the Odyssey chain. Connect your wallet to view your personal validator performance and metrics.
+              </p>
             </section>
             
             <section>
               <NetworkStats 
-                totalValidators={5847}
-                activeValidators={5832}
-                totalStaked="145.2M DIONE"
+                totalValidators={3}
+                activeValidators={3}
+                totalStaked="22.2M DIONE"
                 networkUptime={99.97}
                 renewablePercentage={100}
-                starlinkNodes={2341}
+                starlinkNodes={3}
+                orionStaked={22}
+                totalValidatorStake={79}
               />
             </section>
+            
+            <section>
+              <ValidatorsTable />
+            </section>
           </main>
-        </>
-      ) : (
-        // No wallet connected - show all validators table
-        <main className="container mx-auto px-6 py-8 space-y-8">
-          <section className="text-center py-12">
-            <h1 className="text-4xl font-bold font-space mb-4 bg-gradient-to-r from-primary to-energy-blue bg-clip-text text-transparent">
-              Odyssey Network Dashboard
-            </h1>
-            <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Monitor all Orion validators on the Odyssey chain. Connect your wallet to view your personal validator performance and metrics.
-            </p>
-          </section>
-          
-          <section>
-            <NetworkStats 
-              totalValidators={5847}
-              activeValidators={5832}
-              totalStaked="145.2M DIONE"
-              networkUptime={99.97}
-              renewablePercentage={100}
-              starlinkNodes={2341}
-            />
-          </section>
-          
-          <section>
-            <ValidatorsTable />
-          </section>
-        </main>
-      )}
+        )}
+        
+        <Footer />
+      </div>
     </div>
   );
 };

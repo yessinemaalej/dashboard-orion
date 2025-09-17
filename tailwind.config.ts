@@ -68,6 +68,7 @@ export default {
         'gradient-primary': 'var(--gradient-primary)',
         'gradient-hero': 'var(--gradient-hero)',
         'gradient-card': 'var(--gradient-card)',
+        'gradient-card-purple': 'var(--gradient-card-purple)',
       },
       boxShadow: {
         'card': 'var(--shadow-card)',

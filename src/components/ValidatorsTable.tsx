@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Progress } from "@/components/ui/progress";
 import { SatelliteIcon, SolarIcon, WindIcon, EcoIcon, UptimeIcon } from "@/components/icons/CustomIcons";
+import { Button } from "./ui/button";
 
 interface Validator {
   id: string;
@@ -12,78 +13,56 @@ interface Validator {
   uptime: number;
   delegators: number;
   commission: number;
+  startDate?: string;
+  endDate?: string; 
   energySource: 'Solar' | 'Wind' | 'Hydro' | 'Mixed';
   starlinkLatency: number;
   status: 'Active' | 'Inactive' | 'Jailed';
-  apy: number;
 }
 
 const mockValidators: Validator[] = [
   {
     id: "1",
-    name: "Orion Alpha",
-    address: "dione1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0",
-    stakedAmount: "2,450,000",
+    name: "NodeID-HwborZyTWNw28AetAFy8gDXHbh1vSBVkC",
+    address: "O-dione1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0",
+    stakedAmount: "5,000,000",
     uptime: 99.8,
-    delegators: 1247,
-    commission: 5.0,
+    delegators: 0,
+    commission: 10.0,
+    startDate: "Wed, 09 Jul 2025 13:33:43 GMT",
+    endDate: "Sun, 09 Jul 2028 13:20:00 GMT",
     energySource: 'Solar',
     starlinkLatency: 28,
     status: 'Active',
-    apy: 12.5
   },
-  {
-    id: "2", 
-    name: "Orion Beta",
-    address: "dione2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0t1",
-    stakedAmount: "1,890,000",
-    uptime: 99.5,
-    delegators: 892,
-    commission: 4.5,
-    energySource: 'Wind',
-    starlinkLatency: 32,
+{
+    id: "2",
+    name: "NodeID-G7gCACWmDGZUYikL3erFvfVm4WSsdGgkH",
+    address: "O-dione1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0",
+    stakedAmount: "5,000,000",
+    uptime: 99.53,
+    delegators: 0,
+    commission: 10.0,
+    startDate: "	Wed, 09 Jul 2025 13:35:47 GMT",
+    endDate: "Sun, 09 Jul 2028 13:20:00 GMT",
+    energySource: 'Solar',
+    starlinkLatency: 28,
     status: 'Active',
-    apy: 13.2
   },
   {
     id: "3",
-    name: "Orion Gamma", 
-    address: "dione3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0t1u2",
-    stakedAmount: "3,200,000",
-    uptime: 99.9,
-    delegators: 1856,
-    commission: 3.0,
-    energySource: 'Hydro',
-    starlinkLatency: 24,
-    status: 'Active',
-    apy: 14.1
-  },
-  {
-    id: "4",
-    name: "Orion Delta",
-    address: "dione4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0t1u2v3",
-    stakedAmount: "1,650,000",
-    uptime: 98.7,
-    delegators: 634,
-    commission: 6.0,
-    energySource: 'Mixed',
-    starlinkLatency: 35,
-    status: 'Active',
-    apy: 11.8
-  },
-  {
-    id: "5",
-    name: "Orion Epsilon",
-    address: "dione5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0t1u2v3w4",
-    stakedAmount: "980,000",
-    uptime: 97.2,
-    delegators: 312,
-    commission: 7.5,
+    name: "NodeID-JqQvzKisEv8bP8LojpJx8ZAGSss57rbKD",
+    address: "O-dione1v5h8q0psmhr0evhszq4ts2hnyj6dv2e7gwvrs9",
+    stakedAmount: "12,000,000",
+    uptime: 12.4754,
+    delegators: 0,
+    commission: 10.0,
+    startDate: "Wed Feb 12 2025 20:37:16 GMT",
+    endDate: "	Sat Feb 12 2028 20:36:56 GMT",
     energySource: 'Solar',
-    starlinkLatency: 41,
-    status: 'Inactive',
-    apy: 10.5
-  }
+    starlinkLatency: 14,
+    status: 'Active',
+  },
 ];
 
 export const ValidatorsTable = () => {
@@ -127,14 +106,17 @@ export const ValidatorsTable = () => {
             <TableHeader>
               <TableRow>
                 <TableHead>Validator</TableHead>
-                <TableHead>Staked DIONE</TableHead>
+                <TableHead>Dione Staked</TableHead>
                 <TableHead>Uptime</TableHead>
                 <TableHead>Delegators</TableHead>
                 <TableHead>Commission</TableHead>
-                <TableHead>APY</TableHead>
+                <TableHead>Start date</TableHead>
+                <TableHead>End date</TableHead>
                 <TableHead>Energy Source</TableHead>
                 <TableHead>Latency</TableHead>
                 <TableHead>Status</TableHead>
+                <TableHead></TableHead>
+
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -172,9 +154,15 @@ export const ValidatorsTable = () => {
                   
                   <TableCell>
                     <div className="flex items-center gap-1">
-                      <UptimeIcon className="h-3 w-3 text-energy-green" />
-                      <span className="text-sm font-medium text-energy-green">
-                        {validator.apy}%
+                      <span className="text-sm font-medium ">
+                        {validator.startDate}
+                      </span>
+                    </div>
+                  </TableCell>
+                                    <TableCell>
+                    <div className="flex items-center gap-1">
+                      <span className="text-sm font-medium ">
+                        {validator.endDate}
                       </span>
                     </div>
                   </TableCell>
@@ -197,6 +185,15 @@ export const ValidatorsTable = () => {
                     <Badge className={getStatusColor(validator.status)}>
                       {validator.status}
                     </Badge>
+                  </TableCell>
+                  <TableCell>
+                    <Button 
+                      size="sm" 
+                      className="bg-primary hover:bg-primary/90"
+                      disabled={validator.status !== 'Active'}
+                    >
+                      Delegate
+                    </Button>
                   </TableCell>
                 </TableRow>
               ))}
